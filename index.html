@@ -1629,7 +1629,7 @@ if (view === 'home') home();
 .cm-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;margin:0 0 10px;box-sizing:border-box}
 .cm-btn.pri{background:var(--accent);color:var(--on-accent);border:0}
 .cm-btn.apl{background:#000;color:#fff;border:0}
-.cm-btn.red{color:#D23B2A}
+.cm-btn.red{color:var(--acc2,#E8643A)}
 .cm-btn:disabled{opacity:.45}
 .cm-in{display:block;width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-size:16px;padding:0 14px;box-sizing:border-box;margin:0 0 10px;font-family:inherit}
 textarea.cm-in{height:76px;padding:12px 14px;resize:none}
@@ -1637,7 +1637,7 @@ select.cm-in{appearance:auto}
 .cm-or{display:flex;align-items:center;gap:10px;margin:6px 0 14px;font-size:12px;color:var(--sub)}.cm-or:before,.cm-or:after{content:"";flex:1;border-top:1px solid var(--line)}
 .cm-lk{border:0;background:none;color:var(--sub);font-size:13px;text-decoration:underline;cursor:pointer;padding:6px 2px}
 .cm-row{display:flex;justify-content:space-between;align-items:center}
-.cm-msg{min-height:18px;font-size:13px;color:#D23B2A;margin:0 0 8px;line-height:1.4}
+.cm-msg{min-height:18px;font-size:13px;color:var(--acc2,#E8643A);margin:0 0 8px;line-height:1.4}
 .cm-msg.ok{color:var(--sub)}
 .cm-pick{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/3;border-radius:14px;border:1.5px dashed var(--line);background:var(--surface2);color:var(--sub);font-size:14px;cursor:pointer;margin:0 0 12px;overflow:hidden}
 .cm-pick img{width:100%;height:100%;object-fit:contain}
@@ -1650,6 +1650,39 @@ select.cm-in{appearance:auto}
 .cm-cap small{display:block;color:rgba(255,255,255,.6);font-size:12px;margin-bottom:4px}
 .drp .mdiv{height:1px;background:var(--line);margin:8px 22px}
 .cm-test{font-size:11px;color:#E8643A;font-family:var(--f-en);margin-left:6px}
+/* 2026-11-27 커뮤니티 1단계: 그림별 갤러리·하트·칭찬·작가 피드백·작가 관리 */
+.cm-bar{display:flex;gap:8px;align-items:center;padding:0 16px 10px}
+.cm-seg{display:flex;background:var(--surface2);border-radius:999px;padding:3px;flex:none}
+.cm-seg button{border:0;background:none;color:var(--sub);height:32px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.cm-seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.cm-bar select.cm-in{height:38px;margin:0;font-size:14px;padding:0 10px;flex:1;min-width:0}
+.cm-sub{font-size:13px;font-weight:700;color:var(--sub);margin:4px 2px 8px}
+.cm-grid.top{margin-bottom:18px}
+.cm-card{position:relative}
+.cm-card .cm-meta{display:flex;justify-content:space-between;gap:6px}
+.cm-card .cm-meta>span{display:block;padding:0;overflow:hidden;text-overflow:ellipsis}
+.cm-card .cm-meta i{font-style:normal;flex:none;color:var(--sub)}
+.cm-badge{position:absolute;left:8px;top:8px;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+.cm-big .cm-foot{max-height:42%;overflow:auto}
+.cm-rx{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 0}
+.cm-rx button{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:13px;cursor:pointer;font-family:inherit}
+.cm-rx button.on{background:#fff;color:#111;border-color:#fff}
+.cm-rx button.h.on{background:#fff;color:#111;border-color:#fff}
+.cm-rx button b{font-weight:700}
+.cm-fb{margin:10px 16px 0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.1);color:#fff;font-size:14px;line-height:1.55}
+.cm-fb small{display:block;font-size:12px;color:rgba(255,255,255,.65);margin-bottom:4px;font-weight:700}
+.cm-cap{white-space:pre-wrap}
+.cm-adm{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cm-adm img{width:84px;height:112px;object-fit:cover;border-radius:10px;flex:none;background:var(--surface2);cursor:pointer}
+.cm-adm .t{flex:1;min-width:0;font-size:13px;line-height:1.5}
+.cm-adm .t small{display:block;color:var(--sub)}
+.cm-adm .t p{margin:4px 0;white-space:pre-wrap;word-break:break-word}
+.cm-adm .warn{color:var(--acc2,#E8643A);font-weight:700}
+.cm-adm .ok{color:var(--sub)}
+.cm-adm .bt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cm-adm .bt button{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.cm-adm .bt button.red{color:var(--acc2,#E8643A)}
+.cm-cnt{font-size:12px;color:var(--sub);text-align:right;margin:-6px 2px 10px}
 </style>
 <script id="community-js">
 (function(){
@@ -1666,6 +1699,13 @@ const ic = (d, w) => `<svg width="${w||20}" height="${w||20}" viewBox="0 0 24 24
 const I_X = ic('<path d="M6 6l12 12M18 6L6 18"/>'), I_BACK = ic('<path d="M15 5l-7 7 7 7"/>'), I_DOT = ic('<circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/>');
 const I_UP = ic('<path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>');
 const I_GAL = ic('<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-5-5-9 8.5"/>');
+const I_HEART = (on) => `<svg width="17" height="17" viewBox="0 0 24 24" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg>`;
+const I_PEN = ic('<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>');
+const I_SHIELD = ic('<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/>');
+// 2026-11-27 작가 결정: 다른 사용자는 하트 + 정해진 칭찬 4개만 (글 댓글 없음). 글 피드백은 작가만
+const PRAISE = [['선이 좋아요', 'Lovely lines'], ['색감 최고', 'Great colors'], ['따라 그리고 싶어요', 'Want to try this'], ['응원해요', 'Cheering you on']];
+const CAP_MAX = 300;   // 2026-11-27 작가 결정: 올릴 때 소감 글 (300자까지)
+const dname = no => { const c = CAT.find(x => x.no === no); return c ? (ko() ? c.name : (c.name_en || c.name)) : ''; };
 const I_USER = ic('<circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.2-3.6 4-5.2 7-5.2s5.8 1.6 7 5.2"/>');
 const I_APPLE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.7.9-.8 0-2-.9-3.2-.8-1.7 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-.9-2.3-3.8zM14 5.2c.7-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.9-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></svg>';
 const I_G = '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
@@ -1681,7 +1721,8 @@ const real = {
   async user(){ const { data } = await sb.auth.getUser(); const u = data && data.user; if (!u) return null;
     const { data: p } = await sb.from('profiles').select('nick').eq('id', u.id).maybeSingle();
     const { data: bl } = await sb.from('blocks').select('blocked'); myBlocks = new Set((bl || []).map(r => r.blocked));
-    return { id: u.id, email: u.email, nick: p && p.nick }; },
+    const { data: adm } = await sb.rpc('is_admin');
+    return { id: u.id, email: u.email, nick: p && p.nick, admin: adm === true }; },
   async signUp(email, pw){ const { data, error } = await sb.auth.signUp({ email, password: pw, options: { emailRedirectTo: location.origin + location.pathname } }); if (error) throw error; return !!(data && data.session); },   // 확인 메일을 끈 서버면 바로 로그인됨
   async signIn(email, pw){ const { error } = await sb.auth.signInWithPassword({ email, password: pw }); if (error) throw error; },
   async oauth(p){ const { error } = await sb.auth.signInWithOAuth({ provider: p, options: { redirectTo: location.origin + location.pathname } }); if (error) throw error; },
@@ -1690,8 +1731,24 @@ const real = {
   async signOut(){ await sb.auth.signOut(); },
   async setNick(n){ const { error } = await sb.from('profiles').upsert({ id: me.id, nick: n }); if (error) throw error; },
   url: path => `${SB.url}/storage/v1/object/public/art/${path}`,
-  async list(from){ const { data, error } = await sb.from('posts').select('id,user_id,image_path,caption,drawing_no,created_at,profiles(nick)').eq('hidden', false).order('created_at', { ascending: false }).range(from, from + 29);
-    if (error) throw error; return data.map(r => ({ id: r.id, user_id: r.user_id, url: real.url(r.image_path), path: r.image_path, caption: r.caption, no: r.drawing_no, nick: r.profiles && r.profiles.nick, at: r.created_at })); },
+  row: r => ({ id: r.id, user_id: r.user_id, url: real.url(r.image_path), path: r.image_path, caption: r.caption, no: r.drawing_no, nick: r.nick || (r.profiles && r.profiles.nick), at: r.created_at,
+    hearts: r.heart_n || 0, cheers: r.cheer_n || [0, 0, 0, 0], note: r.artist_note, hidden: r.hidden, reports: r.report_n, reasons: r.reasons, banned: r.banned }),
+  // o.no = 그림 번호만, o.sort = 'pop' 인기순, o.mine = 내 작품
+  async list(from, o = {}){ let q = sb.from('posts').select('id,user_id,image_path,caption,drawing_no,created_at,heart_n,cheer_n,artist_note,hidden,profiles(nick)');
+    if (o.mine) q = q.eq('user_id', me.id); else q = q.eq('hidden', false);
+    if (o.no) q = q.eq('drawing_no', o.no);
+    q = o.sort === 'pop' ? q.gt('score', 0).order('score', { ascending: false }).order('created_at', { ascending: false }) : q.order('created_at', { ascending: false });
+    const { data, error } = await q.range(from, from + (o.n || 30) - 1);
+    if (error) throw error; return data.map(real.row); },
+  async myRx(ids){ if (!me || !ids.length) return {}; const { data, error } = await sb.from('reactions').select('post_id,kind').in('post_id', ids); if (error) throw error;
+    const m = {}; (data || []).forEach(r => (m[r.post_id] = m[r.post_id] || new Set()).add(r.kind)); return m; },
+  async react(post, kind, on){ const { error } = on ? await sb.from('reactions').insert({ post_id: post.id, kind }) : await sb.from('reactions').delete().match({ post_id: post.id, user_id: me.id, kind });
+    if (error && error.code !== '23505') throw error; },
+  async setNote(post, note){ const { error } = await sb.rpc('set_artist_note', { pid: String(post.id), note }); if (error) throw error; },
+  async adminList(mode, off){ const { data, error } = await sb.rpc('admin_posts', { mode, off }); if (error) throw error; return data.map(real.row); },
+  async adminHide(post, h){ const { error } = await sb.rpc('admin_hide', { pid: String(post.id), h }); if (error) throw error; },
+  async adminDelete(post){ const { data, error } = await sb.rpc('admin_delete', { pid: String(post.id) }); if (error) throw error; if (data) await sb.storage.from('art').remove([data]); },
+  async adminBan(uid){ const { error } = await sb.rpc('admin_ban', { uid }); if (error) throw error; },
   async upload(blob, meta){ const path = `${me.id}/${Date.now()}.jpg`;
     const up = await sb.storage.from('art').upload(path, blob, { contentType: 'image/jpeg', upsert: false }); if (up.error) throw up.error;
     const { error } = await sb.from('posts').insert({ user_id: me.id, image_path: path, caption: meta.caption || null, drawing_no: meta.no || null });
@@ -1708,13 +1765,26 @@ const real = {
 const mk = k => { try { return JSON.parse(localStorage.getItem('cm_' + k)) || null; } catch (e) { return null; } };
 const mput = (k, v) => { try { localStorage.setItem('cm_' + k, JSON.stringify(v)); } catch (e) {} };
 const mock = {
-  async init(){}, async user(){ const u = mk('me'); myBlocks = new Set(mk('blocks') || []); return u; },
+  async init(){}, async user(){ const u = mk('me'); myBlocks = new Set(mk('blocks') || []); if (u) u.admin = /^(admin|artist)@/.test(u.email || ''); return u; },   // 시험: admin@… 로 로그인하면 작가
   async signUp(email, pw){ if (pw.length < 8) throw new Error('weak'); mput('me', { id: 'u_' + email, email, nick: null }); return true; },
   async signIn(email, pw){ mput('me', { id: 'u_' + email, email, nick: (mk('nicks') || {})[email] || null }); },
   async oauth(p){ mput('me', { id: 'u_' + p, email: p + '@test', nick: null }); },
   async reset(){}, async newPw(){}, async signOut(){ mput('me', null); },
   async setNick(n){ const u = mk('me'); u.nick = n; mput('me', u); const ns = mk('nicks') || {}; ns[u.email] = n; mput('nicks', ns); },
-  async list(from){ const ps = (mk('posts') || []).filter(p => !p.hidden); return from ? [] : ps.slice().reverse(); },
+  fix: p => Object.assign({ hearts: 0, cheers: [0, 0, 0, 0], note: null, rx: {} }, p),
+  async list(from, o = {}){ let ps = (mk('posts') || []).map(mock.fix).filter(p => o.mine ? (me && p.user_id === me.id) : !p.hidden);
+    if (o.no) ps = ps.filter(p => p.no === o.no);
+    ps = ps.slice().reverse(); if (o.sort === 'pop') ps = ps.filter(p => p.hearts + p.cheers.reduce((a, b) => a + b, 0) > 0).sort((a, b) => (b.hearts + b.cheers.reduce((x, y) => x + y, 0)) - (a.hearts + a.cheers.reduce((x, y) => x + y, 0)));
+    return ps.slice(from, from + (o.n || 30)); },
+  async myRx(ids){ const m = {}; (mk('posts') || []).forEach(p => { const k = p.rx && me && p.rx[me.id]; if (k && ids.includes(p.id)) m[p.id] = new Set(k); }); return m; },
+  async react(post, kind, on){ const ps = mk('posts') || []; const p = mock.fix(ps.find(x => x.id === post.id) || {}); const i = ps.findIndex(x => x.id === post.id); if (i < 0) return;
+    const mine = new Set(p.rx[me.id] || []); if (on) mine.add(kind); else mine.delete(kind); p.rx[me.id] = [...mine];
+    const all = Object.values(p.rx); p.hearts = all.filter(k => k.includes(0)).length; p.cheers = [1, 2, 3, 4].map(n => all.filter(k => k.includes(n)).length); ps[i] = p; mput('posts', ps); },
+  async setNote(post, note){ const ps = mk('posts') || []; const p = ps.find(x => x.id === post.id); if (p) p.note = note || null; mput('posts', ps); },
+  async adminList(mode){ const ps = (mk('posts') || []).map(mock.fix).map(p => Object.assign(p, { reports: p.rep || 0 })); return ps.filter(p => mode === 'new' || p.hidden || p.reports).reverse(); },
+  async adminHide(post, h){ const ps = mk('posts') || []; const p = ps.find(x => x.id === post.id); if (p) { p.hidden = h; if (!h) p.rep = 0; } mput('posts', ps); },
+  async adminDelete(post){ mput('posts', (mk('posts') || []).filter(p => p.id !== post.id)); },
+  async adminBan(uid){ const ps = mk('posts') || []; ps.forEach(p => { if (p.user_id === uid) p.hidden = true; }); mput('posts', ps); },
   async upload(blob, meta){ const url = await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(blob); });
     const ps = mk('posts') || []; ps.push({ id: Date.now(), user_id: me.id, url, caption: meta.caption, no: meta.no, nick: me.nick, at: new Date().toISOString() }); mput('posts', ps); },
   async remove(post){ mput('posts', (mk('posts') || []).filter(p => p.id !== post.id)); },
@@ -1741,6 +1811,9 @@ function errText(e){ const m = (e && (e.message || e.error_description || '')) +
   if (/weak|at least|Password should/i.test(m)) return T('비밀번호는 8자 이상으로 해 주세요.', 'Use at least 8 characters.');
   if (/Email not confirmed/i.test(m)) return T('메일함의 확인 링크를 먼저 눌러 주세요.', 'Please confirm your email first.');
   if (/rate|too many/i.test(m)) return T('잠시 뒤에 다시 해 주세요.', 'Please try again in a moment.');
+  if (/daily_limit/.test(m)) return T('그림은 하루에 10장까지 올릴 수 있어요. 내일 또 올려 주세요.', 'You can share up to 10 paintings a day.');
+  if (/banned/.test(m)) return T('이 계정은 지금 그림을 올리거나 반응할 수 없어요.', 'This account can\'t post right now.');
+  if (/gone/.test(m)) return T('지금은 볼 수 없는 그림이에요.', 'This painting is no longer available.');
   return T('문제가 생겼어요. 다시 해 주세요.', 'Something went wrong. Please try again.'); }
 const busy = (b, on) => { if (b) { b.disabled = on; } };
 
@@ -1795,9 +1868,13 @@ function pwSheet(){ const w = sheet(`<h3>${T('새 비밀번호', 'New password')
 // 내 계정
 function accountSheet(){
   const w = sheet(`<h3>${esc(me.nick || '')}</h3><p class="s">${esc(me.email || '')}</p>
+    <button type="button" class="cm-btn" id="cmMine">${I_GAL}${T('내 작품', 'My paintings')}</button>
+    ${me.admin ? `<button type="button" class="cm-btn" id="cmAdm">${I_SHIELD}${T('작가 관리', 'Artist admin')}</button>` : ''}
     <button type="button" class="cm-btn" id="cmNk">${T('별명 바꾸기', 'Change nickname')}</button>
     <button type="button" class="cm-btn" id="cmOut">${T('로그아웃', 'Log out')}</button>
     <button type="button" class="cm-btn red" id="cmDel">${T('계정 지우기', 'Delete account')}</button>`);
+  w.querySelector('#cmMine').onclick = () => { w.remove(); gallery({ mine: true }); };
+  if (w.querySelector('#cmAdm')) w.querySelector('#cmAdm').onclick = () => { w.remove(); adminScreen(); };
   w.querySelector('#cmNk').onclick = () => { w.remove(); const n = me.nick; me.nick = null; ensureNick(); me.nick = me.nick || n; };
   w.querySelector('#cmOut').onclick = async () => { await api.signOut(); me = null; w.remove(); track('logout'); };
   w.querySelector('#cmDel').onclick = () => { w.remove();
@@ -1816,13 +1893,13 @@ async function shrink(file){
   return await new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.86)); }
 
 // 내 그림 올리기
-function uploadSheet(){
-  let blob = null;
-  const opts = CAT.slice().sort((a, b) => (a.order ?? a.no) - (b.order ?? b.no)).map(c => `<option value="${c.no}">${esc(c.name_en || c.name)}</option>`).join('');
+function uploadSheet(pre){
+  let blob = null; pre = typeof pre === 'number' ? pre : 0;
+  const opts = CAT.slice().sort((a, b) => (a.order ?? a.no) - (b.order ?? b.no)).map(c => `<option value="${c.no}"${c.no === pre ? ' selected' : ''}>${esc(dname(c.no))}</option>`).join('');
   const w = sheet(`<h3>${T('내 그림 올리기', 'Share my painting')}</h3><p class="s">${T('따라 그린 그림을 모두의 그림에 올려요.', 'Share what you painted with everyone.')}</p>
     <label class="cm-pick" id="cmPk"><span>${T('사진 고르기', 'Choose a photo')}</span><input type="file" accept="image/*" id="cmF" hidden></label>
-    <select class="cm-in" id="cmNo"><option value="">${T('어떤 그림을 따라 그렸나요? (안 골라도 돼요)', 'Which drawing did you follow? (optional)')}</option>${opts}</select>
-    <textarea class="cm-in" id="cmC" maxlength="100" placeholder="${T('한마디 (100자까지, 안 써도 돼요)', 'A short note (optional, up to 100)')}"></textarea>
+    <select class="cm-in" id="cmNo"><option value="">${T('어떤 그림을 따라 그렸나요? (선택)', 'Which drawing did you follow? (optional)')}</option>${opts}</select>
+    <textarea class="cm-in" id="cmC" maxlength="${CAP_MAX}" style="height:110px" placeholder="${T('그리면서 느낀 점이나 소감 (선택)', 'How did it feel to paint this? (optional)')}"></textarea><div class="cm-cnt" id="cmCn">0 / ${CAP_MAX}</div>
     <label class="cm-ck"><input type="checkbox" id="cmOk"><span>${T('직접 그린 그림만 올려요. 남을 불쾌하게 하는 그림이나 글은 올리지 않아요. 약속을 어긴 그림은 지워질 수 있어요.', 'I only share paintings I made myself, and nothing offensive. Posts that break this may be removed.')}</span></label>
     <p class="cm-msg" id="cmM"></p>
     <button type="button" class="cm-btn pri" id="cmGo" disabled>${T('올리기', 'Share')}</button>`);
@@ -1830,44 +1907,74 @@ function uploadSheet(){
   $('cmF').onchange = async e => { const f = e.target.files && e.target.files[0]; if (!f) return;
     try { blob = await shrink(f); $('cmPk').innerHTML = `<img alt="" src="${URL.createObjectURL(blob)}">`; $('cmPk').appendChild($('cmF') || e.target); } catch (er) { $('cmM').textContent = T('이 사진은 열 수 없어요.', 'Could not open this photo.'); } ready(); };
   $('cmOk').onchange = ready;
+  $('cmC').oninput = () => { $('cmCn').textContent = `${$('cmC').value.length} / ${CAP_MAX}`; };
   $('cmGo').onclick = async () => { busy($('cmGo'), true); $('cmM').classList.add('ok'); $('cmM').textContent = T('올리는 중…', 'Uploading…');
     try { await api.upload(blob, { no: +$('cmNo').value || null, caption: $('cmC').value.trim() }); track('art_upload', {no: +$('cmNo').value || 0});
-      w.remove(); gallery(); } catch (e) { $('cmM').classList.remove('ok'); $('cmM').textContent = errText(e); busy($('cmGo'), false); } };
+      const no = +$('cmNo').value || 0; w.remove(); const g = document.getElementById('cmGal'); if (g) g.remove(); gallery(no ? { no } : {}); } catch (e) { $('cmM').classList.remove('ok'); $('cmM').textContent = errText(e); busy($('cmGo'), false); } };
 }
 
-// 모두의 그림 (갤러리)
-let posts = [];
-async function gallery(){
+// 모두의 그림 (갤러리) — o.no 그림별, o.mine 내 작품, o.sort 'new'|'pop'
+let posts = [], gopt = {}, myRx = {};
+const score = p => (p.hearts || 0) + (p.cheers || []).reduce((a, b) => a + b, 0);
+async function loadRx(list){ if (!me) return; try { Object.assign(myRx, await api.myRx(list.map(p => p.id))); } catch (e) {} }
+async function gallery(o){
+  gopt = Object.assign({ sort: 'new' }, o || {});
   let g = document.getElementById('cmGal');
   if (!g) { g = document.createElement('div'); g.id = 'cmGal'; g.className = 'cm-x'; root().appendChild(g); }
-  g.innerHTML = `<div class="cm-top"><button type="button" class="cm-ib" id="cmBk" aria-label="${T('닫기', 'Close')}">${I_BACK}</button><b>${T('모두의 그림', 'Gallery')}${MOCK ? '<span class="cm-test">TEST</span>' : ''}</b>
+  const title = gopt.mine ? T('내 작품', 'My paintings') : gopt.no ? dname(gopt.no) : T('모두의 그림', 'Gallery');
+  const opts = CAT.slice().sort((a, b) => (a.order ?? a.no) - (b.order ?? b.no)).map(c => `<option value="${c.no}"${c.no === gopt.no ? ' selected' : ''}>${esc(dname(c.no))}</option>`).join('');
+  g.innerHTML = `<div class="cm-top"><button type="button" class="cm-ib" id="cmBk" aria-label="${T('닫기', 'Close')}">${I_BACK}</button><b>${esc(title)}${MOCK ? '<span class="cm-test">TEST</span>' : ''}</b>
     <button type="button" class="cm-ib" id="cmMe" aria-label="${T('내 계정', 'My account')}">${I_USER}</button></div>
+    ${gopt.mine ? '' : `<div class="cm-bar"><div class="cm-seg" role="tablist"><button type="button" data-s="new" class="${gopt.sort === 'new' ? 'on' : ''}">${T('최신순', 'Latest')}</button><button type="button" data-s="pop" class="${gopt.sort === 'pop' ? 'on' : ''}">${T('인기순', 'Popular')}</button></div>
+      <select class="cm-in" id="cmF" aria-label="${T('그림 고르기', 'Pick a drawing')}"><option value="">${T('모든 그림', 'All drawings')}</option>${opts}</select></div>`}
     <div class="cm-body" id="cmB"><div class="cm-empty">${T('불러오는 중…', 'Loading…')}</div></div>
     <button type="button" class="cm-fab" id="cmUp">${I_UP}${T('내 그림 올리기', 'Share')}</button>`;
   g.querySelector('#cmBk').onclick = () => g.remove();
   g.querySelector('#cmMe').onclick = () => needLogin(accountSheet);
-  g.querySelector('#cmUp').onclick = () => needLogin(uploadSheet);
-  track('gallery_open');
+  g.querySelector('#cmUp').onclick = () => needLogin(() => uploadSheet(gopt.no));
+  g.querySelectorAll('[data-s]').forEach(b => b.onclick = () => gallery(Object.assign({}, gopt, { sort: b.dataset.s })));
+  const f = g.querySelector('#cmF'); if (f) f.onchange = () => gallery(Object.assign({}, gopt, { no: +f.value || 0 }));
+  track('gallery_open', { drawing_no: gopt.no || 0, sort: gopt.sort, mine: !!gopt.mine });
   const b = g.querySelector('#cmB');
-  try { await start(); posts = await api.list(0); } catch (e) { b.innerHTML = `<div class="cm-empty">${esc(errText(e))}</div>`; return; }
-  const paint = () => { const vis = posts.filter(p => !myBlocks.has(p.user_id));
-    b.innerHTML = vis.length ? `<div class="cm-grid">${vis.map(p => `<button type="button" class="cm-card" data-id="${p.id}"><img loading="lazy" alt="" src="${esc(p.url)}"><span>${esc(p.nick || '')}</span></button>`).join('')}</div>${posts.length % 30 === 0 && posts.length ? `<button type="button" class="cm-more" id="cmMore">${T('더 보기', 'More')}</button>` : ''}`
-      : `<div class="cm-empty">${T('아직 올라온 그림이 없어요.<br>첫 그림을 올려 주세요!', 'No paintings yet.<br>Be the first to share!')}</div>`;
-    b.querySelectorAll('.cm-card').forEach(c => c.onclick = () => big(posts.find(p => String(p.id) === c.dataset.id)));
-    const m = b.querySelector('#cmMore'); if (m) m.onclick = async () => { const more = await api.list(posts.length); posts = posts.concat(more); paint(); }; };
+  let top = [];
+  try { await start(); posts = await api.list(0, gopt);
+    // 그림별 최신순 맨 위에 인기 작품 3개 (반응이 있는 것만)
+    if (gopt.no && gopt.sort === 'new' && posts.length > 6) top = await api.list(0, { no: gopt.no, sort: 'pop', n: 3 });
+    await loadRx(posts.concat(top));
+  } catch (e) { b.innerHTML = `<div class="cm-empty">${esc(errText(e))}</div>`; return; }
+  const card = (p, badge) => `<button type="button" class="cm-card" data-id="${esc(p.id)}">${badge ? `<span class="cm-badge">${T('인기', 'Top')}</span>` : ''}${gopt.mine && p.hidden ? `<span class="cm-badge" style="background:var(--surface);color:var(--ink)">${T('숨겨짐', 'Hidden')}</span>` : ''}<img loading="lazy" alt="" src="${esc(p.url)}"><span class="cm-meta"><span>${esc(gopt.mine ? dname(p.no) : (p.nick || ''))}</span><i>♥ ${p.hearts || 0}</i></span></button>`;
+  const paint = () => { const vis = posts.filter(p => !myBlocks.has(p.user_id)), tv = top.filter(p => !myBlocks.has(p.user_id));
+    b.innerHTML = vis.length ? `${tv.length ? `<div class="cm-sub">${T('인기 작품', 'Top paintings')}</div><div class="cm-grid top">${tv.map(p => card(p, true)).join('')}</div><div class="cm-sub">${T('새로 올라온 그림', 'Latest')}</div>` : ''}
+      <div class="cm-grid">${vis.map(p => card(p, gopt.sort === 'pop' && vis.indexOf(p) < 3)).join('')}</div>${posts.length % 30 === 0 && posts.length ? `<button type="button" class="cm-more" id="cmMore">${T('더 보기', 'More')}</button>` : ''}`
+      : `<div class="cm-empty">${gopt.mine ? T('아직 올린 그림이 없어요.', 'You haven\'t shared anything yet.') : gopt.sort === 'pop' ? T('아직 하트를 받은 그림이 없어요.', 'No hearts yet.') : T('아직 올라온 그림이 없어요.<br>첫 그림을 올려 주세요!', 'No paintings yet.<br>Be the first to share!')}</div>`;
+    b.querySelectorAll('.cm-card').forEach(c => c.onclick = () => big(posts.concat(top).find(p => String(p.id) === c.dataset.id)));
+    const m = b.querySelector('#cmMore'); if (m) m.onclick = async () => { const more = await api.list(posts.length, gopt); await loadRx(more); posts = posts.concat(more); paint(); }; };
   gallery.paint = paint; paint();
 }
+// 작품 크게 보기: 하트·칭찬 4개·소감·작가 피드백
 function big(p){ if (!p) return;
-  const c = CAT.find(x => x.no === p.no), v = document.createElement('div'); v.className = 'cm-big';
+  const v = document.createElement('div'); v.className = 'cm-big';
   v.innerHTML = `<div class="cm-top"><button type="button" class="cm-ib" id="cmBk" aria-label="${T('닫기', 'Close')}">${I_BACK}</button><b></b><button type="button" class="cm-ib" id="cmDt" aria-label="${T('더 보기', 'More')}">${I_DOT}</button></div>
-    <img alt="" src="${esc(p.url)}"><div class="cm-cap"><small>${esc(p.nick || '')}${c ? ' · ' + esc(c.name_en || c.name) : ''}</small>${esc(p.caption || '')}</div>`;
-  root().appendChild(v); v.querySelector('#cmBk').onclick = () => v.remove();
+    <img alt="" src="${esc(p.url)}"><div class="cm-foot"><div class="cm-rx" id="cmRx"></div><div id="cmFb"></div><div class="cm-cap"><small>${esc(p.nick || '')}${p.no ? ' · ' + esc(dname(p.no)) : ''}</small>${esc(p.caption || '')}</div></div>`;
+  root().appendChild(v); v.querySelector('#cmBk').onclick = () => { v.remove(); gallery.paint && document.getElementById('cmGal') && gallery.paint(); };
+  const paintRx = () => { const mine = myRx[p.id] || new Set();
+    v.querySelector('#cmRx').innerHTML = `<button type="button" class="h${mine.has(0) ? ' on' : ''}" data-k="0" aria-pressed="${mine.has(0)}" aria-label="${T('하트', 'Heart')}">${I_HEART(mine.has(0))}<b>${p.hearts || 0}</b></button>` +
+      PRAISE.map((t, i) => `<button type="button" class="${mine.has(i + 1) ? 'on' : ''}" data-k="${i + 1}" aria-pressed="${mine.has(i + 1)}">${T(t[0], t[1])}${p.cheers[i] ? ` <b>${p.cheers[i]}</b>` : ''}</button>`).join('');
+    v.querySelectorAll('[data-k]').forEach(bt => bt.onclick = () => needLogin(async () => { const k = +bt.dataset.k, set = myRx[p.id] = myRx[p.id] || new Set(), on = !set.has(k);
+      if (on) set.add(k); else set.delete(k); if (k === 0) p.hearts = Math.max(0, (p.hearts || 0) + (on ? 1 : -1)); else p.cheers[k - 1] = Math.max(0, (p.cheers[k - 1] || 0) + (on ? 1 : -1)); paintRx();
+      try { await api.react(p, k, on); track(k ? 'art_cheer' : 'art_heart', { on, kind: k }); } catch (e) { if (on) set.delete(k); else set.add(k); if (k === 0) p.hearts += on ? -1 : 1; else p.cheers[k - 1] += on ? -1 : 1; paintRx(); vtoastSafe(errText(e)); } })); };
+  const paintFb = () => { v.querySelector('#cmFb').innerHTML = p.note ? `<div class="cm-fb"><small>${T('작가 피드백', 'From the artist')}</small>${esc(p.note)}</div>` : ''; };
+  paintRx(); paintFb();
   v.querySelector('#cmDt').onclick = () => {
-    const mine = me && me.id === p.user_id;
-    const w = sheet(mine ? `<button type="button" class="cm-btn red" id="cmRm">${T('이 그림 지우기', 'Delete this painting')}</button><button type="button" class="cm-btn" id="cmNo">${T('닫기', 'Close')}</button>`
-      : `<button type="button" class="cm-btn red" id="cmRp">${T('신고하기', 'Report')}</button><button type="button" class="cm-btn" id="cmBl">${T('이 사람 그림 숨기기', 'Hide this person\'s paintings')}</button><button type="button" class="cm-btn" id="cmNo">${T('닫기', 'Close')}</button>`);
+    const mine = me && me.id === p.user_id, adm = me && me.admin;
+    const w = sheet((adm ? `<button type="button" class="cm-btn" id="cmNt">${I_PEN}${p.note ? T('작가 피드백 고치기', 'Edit feedback') : T('작가 피드백 남기기', 'Leave feedback')}</button>` : '') +
+      (mine ? `<button type="button" class="cm-btn red" id="cmRm">${T('이 그림 지우기', 'Delete this painting')}</button>`
+      : (adm ? `<button type="button" class="cm-btn red" id="cmHd">${T('이 그림 숨기기', 'Hide this painting')}</button>` : '') + `<button type="button" class="cm-btn red" id="cmRp">${T('신고하기', 'Report')}</button><button type="button" class="cm-btn" id="cmBl">${T('이 사람 그림 숨기기', 'Hide this person\'s paintings')}</button>`) +
+      `<button type="button" class="cm-btn" id="cmNo">${T('닫기', 'Close')}</button>`);
     w.querySelector('#cmNo').onclick = () => w.remove();
     const done = t => { w.firstChild.innerHTML = `<h3>${t}</h3><p class="s"></p><button type="button" class="cm-btn pri" id="cmNo">${T('확인', 'OK')}</button>`; w.querySelector('#cmNo').onclick = () => w.remove(); };
+    if (w.querySelector('#cmNt')) w.querySelector('#cmNt').onclick = () => { w.remove(); noteSheet(p, paintFb); };
+    if (w.querySelector('#cmHd')) w.querySelector('#cmHd').onclick = async () => { try { await api.adminHide(p, true); posts = posts.filter(x => x.id !== p.id); v.remove(); done(T('숨겼어요. 작가 관리에서 되살릴 수 있어요.', 'Hidden. You can restore it in Artist admin.')); gallery.paint && gallery.paint(); } catch (e) { done(errText(e)); } };
     if (mine) w.querySelector('#cmRm').onclick = async () => { try { await api.remove(p); posts = posts.filter(x => x.id !== p.id); v.remove(); w.remove(); gallery.paint && gallery.paint(); } catch (e) { done(errText(e)); } };
     else {
       w.querySelector('#cmRp').onclick = () => needLogin(() => { w.firstChild.innerHTML = `<h3>${T('왜 신고하나요?', 'Why are you reporting this?')}</h3>` +
@@ -1877,6 +1984,66 @@ function big(p){ if (!p) return;
       w.querySelector('#cmBl').onclick = () => needLogin(async () => { try { await api.block(p.user_id); v.remove(); done(T('이 사람의 그림은 이제 안 보여요.', 'You won\'t see their paintings anymore.')); gallery.paint && gallery.paint(); } catch (e) { done(errText(e)); } });
     } };
 }
+function vtoastSafe(t){ if (typeof vtoast === 'function') vtoast(t); else { const w = sheet(`<h3>${esc(t)}</h3><button type="button" class="cm-btn pri" id="cmNo">${T('확인', 'OK')}</button>`); w.querySelector('#cmNo').onclick = () => w.remove(); } }
+// 작가 피드백 쓰기 (작가만)
+function noteSheet(p, after){
+  const w = sheet(`<h3>${T('작가 피드백', 'Artist feedback')}</h3><p class="s">${esc(p.nick || '')}${p.no ? ' · ' + esc(dname(p.no)) : ''}${p.caption ? '<br>“' + esc(p.caption) + '”' : ''}</p>
+    <textarea class="cm-in" id="cmT" maxlength="1000" style="height:150px" placeholder="${T('올린 분에게 남길 말 (비우면 지워져요)', 'A note for the painter (leave empty to remove)')}">${esc(p.note || '')}</textarea><p class="cm-msg" id="cmM"></p>
+    <button type="button" class="cm-btn pri" id="cmOk">${T('저장', 'Save')}</button><button type="button" class="cm-btn" id="cmNo">${T('닫기', 'Close')}</button>`);
+  w.querySelector('#cmNo').onclick = () => w.remove();
+  w.querySelector('#cmOk').onclick = async () => { const t = w.querySelector('#cmT').value.trim(); busy(w.querySelector('#cmOk'), true);
+    try { await api.setNote(p, t); p.note = t || null; track('artist_note', { on: !!t }); w.remove(); after && after(); } catch (e) { w.querySelector('#cmM').textContent = errText(e); busy(w.querySelector('#cmOk'), false); } };
+}
+// 작가 관리: 새 작품 / 신고·숨김
+async function adminScreen(mode){
+  mode = mode || 'flag';
+  let g = document.getElementById('cmAdmX');
+  if (!g) { g = document.createElement('div'); g.id = 'cmAdmX'; g.className = 'cm-x'; root().appendChild(g); }
+  g.innerHTML = `<div class="cm-top"><button type="button" class="cm-ib" id="cmBk" aria-label="${T('닫기', 'Close')}">${I_BACK}</button><b>${T('작가 관리', 'Artist admin')}${MOCK ? '<span class="cm-test">TEST</span>' : ''}</b></div>
+    <div class="cm-bar"><div class="cm-seg"><button type="button" data-m="flag" class="${mode === 'flag' ? 'on' : ''}">${T('신고·숨김', 'Flagged')}</button><button type="button" data-m="new" class="${mode === 'new' ? 'on' : ''}">${T('새 작품', 'New')}</button></div></div>
+    <div class="cm-body" id="cmB"><div class="cm-empty">${T('불러오는 중…', 'Loading…')}</div></div>`;
+  g.querySelector('#cmBk').onclick = () => g.remove();
+  g.querySelectorAll('[data-m]').forEach(b => b.onclick = () => adminScreen(b.dataset.m));
+  const b = g.querySelector('#cmB'); let rows = [];
+  try { await start(); if (!me || !me.admin) throw new Error('not_admin'); rows = await api.adminList(mode, 0); }
+  catch (e) { b.innerHTML = `<div class="cm-empty">${/not_admin/.test(e && e.message) ? T('작가 계정만 열 수 있어요.', 'Only the artist account can open this.') : esc(errText(e))}</div>`; return; }
+  const RS = { bad: T('불쾌함', 'offensive'), copy: T('직접 안 그림', 'not theirs'), spam: T('광고·도배', 'spam') };
+  const paint = () => { b.innerHTML = rows.length ? rows.map(p => `<div class="cm-adm" data-id="${esc(p.id)}"><img loading="lazy" alt="" src="${esc(p.url)}" data-a="view">
+      <div class="t"><small>${esc(p.nick || '')}${p.no ? ' · ' + esc(dname(p.no)) : ''} · ${new Date(p.at).toLocaleDateString()}</small>
+      ${p.reports ? `<span class="warn">${T('신고', 'Reports')} ${p.reports}${(p.reasons || []).length ? ' (' + p.reasons.map(r => RS[r] || r).join(', ') + ')' : ''}</span> ` : ''}${p.hidden ? `<span class="warn">${T('숨겨짐', 'Hidden')}</span> ` : ''}${p.banned ? `<span class="warn">${T('차단된 사용자', 'Banned')}</span>` : ''}
+      <span class="ok">♥ ${p.hearts || 0}</span>
+      ${p.caption ? `<p>${esc(p.caption)}</p>` : ''}${p.note ? `<p class="ok">${T('내 피드백', 'My feedback')}: ${esc(p.note)}</p>` : ''}
+      <div class="bt"><button type="button" data-a="note">${p.note ? T('피드백 고치기', 'Edit feedback') : T('피드백 남기기', 'Feedback')}</button>
+      <button type="button" data-a="hide">${p.hidden ? T('되살리기', 'Restore') : T('숨기기', 'Hide')}</button>
+      <button type="button" class="red" data-a="del">${T('지우기', 'Delete')}</button>${p.banned ? '' : `<button type="button" class="red" data-a="ban">${T('사용자 차단', 'Ban user')}</button>`}</div></div></div>`).join('')
+    : `<div class="cm-empty">${mode === 'flag' ? T('신고되거나 숨겨진 그림이 없어요.', 'Nothing flagged.') : T('아직 올라온 그림이 없어요.', 'No paintings yet.')}</div>`;
+    b.querySelectorAll('[data-a]').forEach(bt => bt.onclick = () => { const p = rows.find(x => String(x.id) === bt.closest('.cm-adm').dataset.id), a = bt.dataset.a; if (!p) return;
+      if (a === 'view') return big(p);
+      if (a === 'note') return noteSheet(p, paint);
+      const ask = (q, s, yes, f) => { const w = sheet(`<h3>${q}</h3><p class="s">${s}</p><p class="cm-msg" id="cmM"></p><button type="button" class="cm-btn red" id="cmYes">${yes}</button><button type="button" class="cm-btn" id="cmNo">${T('그만두기', 'Cancel')}</button>`);
+        w.querySelector('#cmNo').onclick = () => w.remove(); w.querySelector('#cmYes').onclick = async () => { busy(w.querySelector('#cmYes'), true); try { await f(); w.remove(); paint(); } catch (e) { w.querySelector('#cmM').textContent = errText(e); busy(w.querySelector('#cmYes'), false); } }; };
+      if (a === 'hide') return (async () => { try { await api.adminHide(p, !p.hidden); p.hidden = !p.hidden; if (!p.hidden) { p.reports = 0; p.reasons = []; } paint(); } catch (e) { vtoastSafe(errText(e)); } })();
+      if (a === 'del') return ask(T('이 그림을 지울까요?', 'Delete this painting?'), T('사진과 반응이 모두 지워지고 되돌릴 수 없어요.', 'The photo and its reactions will be deleted. This cannot be undone.'), T('지우기', 'Delete'), async () => { await api.adminDelete(p); rows = rows.filter(x => x !== p); });
+      if (a === 'ban') return ask(T('이 사용자를 차단할까요?', 'Ban this user?'), T('이 사람의 그림이 모두 숨겨지고, 앞으로 올리거나 반응할 수 없어요.', 'All their paintings are hidden and they can no longer post or react.'), T('차단하기', 'Ban'), async () => { await api.adminBan(p.user_id); rows.forEach(x => { if (x.user_id === p.user_id) { x.banned = true; x.hidden = true; } }); });
+    }); };
+  paint();
+}
+// 그림을 다 따라 그렸을 때: 올리기 · 같은 그림 다른 사람 작품 보기
+function finSheet(no){
+  const w = sheet(`<h3>${T('완성이에요', 'You finished')}</h3><p class="s">${T('다 그린 그림을 올리고, 같은 그림을 그린 사람들 작품도 구경해 보세요.', 'Share your painting and see how others painted it.')}</p>
+    <button type="button" class="cm-btn pri" id="cmU">${I_UP}${T('내 그림 올리기', 'Share my painting')}</button>
+    <button type="button" class="cm-btn" id="cmG">${I_GAL}${T('이 그림 모두의 작품 보기', 'See others\' paintings')}</button>
+    <button type="button" class="cm-btn" id="cmH">${T('처음 화면으로', 'Back to home')}</button>`, () => {});
+  const home_ = () => { w.remove(); try { letSleep(); } catch (e) {} home(); };
+  w.querySelector('#cmU').onclick = () => { home_(); track('finish_share', { drawing_no: no }); needLogin(() => uploadSheet(no)); };
+  w.querySelector('#cmG').onclick = () => { home_(); track('finish_gallery', { drawing_no: no }); gallery({ no }); };
+  w.querySelector('#cmH').onclick = home_;
+}
+const _tut = tut;
+tut = function(){ const r = _tut.apply(this, arguments);
+  try { const nx = document.getElementById('next'), orig = nx && nx.onclick;
+    if (nx && orig && READY) nx.onclick = function(e){ if (cur === N) { edgeFlash(nx); hush(); finSheet(NO); } else orig.call(this, e); }; } catch (e) {}
+  return r; };
 function needLogin(f){ start().then(u => u ? (u.nick ? f() : ensureNick(f)) : loginSheet(f)).catch(e => { const w = sheet(`<h3>${esc(errText(e))}</h3><button type="button" class="cm-btn pri" id="cmNo">${T('확인', 'OK')}</button>`); w.querySelector('#cmNo').onclick = () => w.remove(); }); }
 
 // ── 삼선 메뉴에 덧붙이기 ──
@@ -1886,18 +2053,20 @@ openMenu = function(){ const r = _open.apply(this, arguments);
     const it = (id, icon, t, s) => `<button type="button" class="mi" id="${id}"><span class="mic" aria-hidden="true">${icon}</span><span class="mt"><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span></button>`;
     const soon = READY ? '' : T('준비 중', 'Coming soon');
     anchor.insertAdjacentHTML('beforebegin', it('m_up', I_UP, T('내 그림 올리기', 'Share my painting'), soon) + it('m_gal', I_GAL, T('모두의 그림', 'Gallery'), soon) +
-      it('m_acc', I_USER, me ? esc(me.nick || T('내 계정', 'My account')) : T('로그인 · 회원가입', 'Log in · Sign up'), me ? T('내 계정', 'My account') : ''));
+      it('m_acc', I_USER, me ? esc(me.nick || T('내 계정', 'My account')) : T('로그인 · 회원가입', 'Log in · Sign up'), me ? T('내 계정', 'My account') : '') +
+      (me && me.admin ? it('m_adm', I_SHIELD, T('작가 관리', 'Artist admin'), T('신고·피드백', 'Reports · feedback')) : ''));
     const shut = () => d.remove();
     d.querySelector('#m_up').onclick = () => { shut(); needLogin(uploadSheet); };
     d.querySelector('#m_gal').onclick = () => { shut(); gallery(); };
     d.querySelector('#m_acc').onclick = () => { shut(); needLogin(accountSheet); };
+    if (d.querySelector('#m_adm')) d.querySelector('#m_adm').onclick = () => { shut(); adminScreen(); };
     // 2026-11-25 작가: 메뉴 순서 정리, 이어 보기·사용법은 메뉴에서 뺌
     //   그림 보기(모든 그림·모두의 그림·내 그림 올리기) | 준비(브러시 설정·사용법) | 나(계정·언어·인스타그램)
     const nav = d.querySelector('.drp'), q = id => d.querySelector('#' + id), lang_ = d.querySelector('.mrow'), foot = d.querySelector('.drf');
     const cont = q('m_cont'); if (cont) cont.remove();
     const how = q('m_how'); if (how) how.remove();   // 2026-11-25 작가: 사용법도 메뉴에서 뺌
     const sep = () => { const h = document.createElement('div'); h.className = 'mdiv'; return h; };
-    [q('m_all'), q('m_gal'), q('m_up'), sep(), q('m_prep'), sep(), q('m_acc'), lang_, q('m_ig')].forEach(el => { if (el) nav.insertBefore(el, foot); });
+    [q('m_all'), q('m_gal'), q('m_up'), sep(), q('m_prep'), sep(), q('m_acc'), q('m_adm'), lang_, q('m_ig')].forEach(el => { if (el) nav.insertBefore(el, foot); });
   } catch (e) {}
   return r; };
 // 로그인 상태를 미리 알아 두기 (메뉴 글씨용) — 서버가 준비됐고 예전에 로그인한 적이 있을 때만
