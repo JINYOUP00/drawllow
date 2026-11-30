@@ -1808,6 +1808,8 @@ function errText(e){ const m = (e && (e.message || e.error_description || '')) +
   if (m === 'net' || /fetch|network/i.test(m)) return T('인터넷 연결을 확인해 주세요.', 'Check your internet connection.');
   if (/Invalid login/i.test(m)) return T('이메일이나 비밀번호가 맞지 않아요.', 'Wrong email or password.');
   if (/already registered|already been registered/i.test(m)) return T('이미 가입한 이메일이에요. 로그인해 주세요.', 'This email is already registered. Please log in.');
+  if (/different from the old|same_password/i.test(m)) return T('예전과 다른 비밀번호로 해 주세요.', 'Please choose a password you haven\'t used before.');
+  if (/session missing|expired|invalid.*link|otp_expired/i.test(m)) return T('링크가 만료됐어요. 비밀번호 찾기를 다시 눌러 새 메일의 링크로 해 주세요.', 'This link has expired. Please request a new reset email.');
   if (/weak|at least|Password should/i.test(m)) return T('비밀번호는 8자 이상으로 해 주세요.', 'Use at least 8 characters.');
   if (/Email not confirmed/i.test(m)) return T('메일함의 확인 링크를 먼저 눌러 주세요.', 'Please confirm your email first.');
   if (/rate|too many/i.test(m)) return T('잠시 뒤에 다시 해 주세요.', 'Please try again in a moment.');
