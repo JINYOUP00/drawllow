@@ -712,6 +712,7 @@ function useDrawing(no){ NO = no; D = DRAW[no].data;
   stageCount = D.stages.map((_, i) => G.filter(s => s.stage === i).length);
   cur = Math.min(prog[no] || 1, N); }
 async function openDrawing(no){
+  { const c = CAT.find(x => x.no === no); if (c && !isOpen(c)) { track('paywall_gate', {drawing_no: no, level: c.level}); return SUBX.wall({no}); } }
   { const c = CAT.find(x => x.no === no); track('drawing_open', {drawing_no: no, drawing_name: c ? c.name : '', level: c ? c.level : 0}); }
   let onp = null;
   if (!DRAW[no]) { const c = CAT.find(x => x.no === no) || {no, name: '', name_en: ''};
@@ -737,7 +738,8 @@ const startDraw = () => openDrawing(seenAny() ? lastNo() : firstNo());
 const stageLbl = n => lang === 'ko' ? `${n}단계` : `Stage ${n}`;
 function lastNo(){ let n = 0; try { n = +(localStorage.getItem('last') || 0); } catch(e) {}
   return CAT.some(c => c.no === n) ? n : (NO || CAT[0].no); }   // 앱에서 뺀 그림(예: No.2)을 기억하고 있으면 첫 그림으로 — 목록에 같은 그림이 두 번 뜨지 않게
-const isOpen = c => true;   // 2026-11-24 작가 요청: 자물쇠 표시 없이 모든 그림 바로 열기 (예전: 첫 그림만 열림, 나머지는 광고 보고 열기)
+const isOpen = c => window.SUBX ? SUBX.isOpen(c) : true;   // 2026-12-09 작가 결정: 쉬움은 모두 무료, 보통 이상은 난이도마다 첫 그림만 무료 — 나머지는 구독(또는 앱에서 광고 보고 열기). 규칙은 sub-js
+// (2026-11-24 ~ 12-09: 자물쇠 없이 모든 그림 바로 열기)
 const PREP_ = () => L[lang].prep;
 const chevL = `<svg width="22" height="40" viewBox="0 0 22 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3L4 20l14 17"/></svg>`;
 const chevR = `<svg width="22" height="40" viewBox="0 0 22 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3l14 17L4 37"/></svg>`;
@@ -817,8 +819,7 @@ function home(){
   { const hl = $s.querySelector('.hl3'), on = hl && hl.querySelector('.on'); if (on && on.offsetLeft + on.offsetWidth > hl.clientWidth) hl.scrollLeft = on.offsetLeft - 120; }
   adText();
   $s.querySelectorAll('.lock[data-no]').forEach(b => b.onclick = () => { const no = +b.dataset.no;
-    if (unlocked[no] || no === CAT[0].no) return openDrawing(no);
-    b.querySelector('.admsg').textContent = tr('adMsg'); b.classList.add('ad'); b.disabled = true; setTimeout(() => { unlocked[no] = true; save(); openDrawing(no); }, 1200); });
+    openDrawing(no); });   // 잠긴 그림이면 openDrawing 이 구독 안내를 띄움 (sub-js)
 }
 
 // 2026-11-20 작가 요청: 브러시 설정 '붓 각도 설정'을 실제 화면 영상으로 (작가 화면기록 0~12.5초: 브러시 고르기 → 브러시 스튜디오 → Shape → Azimuth and barrel roll 체크 → 완료)
@@ -2159,6 +2160,8 @@ openMenu = function(){ const r = _open.apply(this, arguments);
     [q('m_all'), q('m_gal'), q('m_up'), sep(), q('m_prep'), sep(), q('m_acc'), q('m_adm'), lang_, q('m_ig')].forEach(el => { if (el) nav.insertBefore(el, foot); });
   } catch (e) {}
   return r; };
+// 2026-12-09 구독(sub-js)이 로그인·창·서버 연결을 같이 쓰도록 열어 둠
+window.CMX = { start, needLogin, sheet, esc, T, errText, busy, loginSheet, READY, MOCK, IN_APP, get me(){ return me; }, get sb(){ return sb; } };
 // 로그인 상태를 미리 알아 두기 (메뉴 글씨용) — 서버가 준비됐고 예전에 로그인한 적이 있을 때만
 if (READY && (MOCK || Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k)) || /[?&](code|error_code)=|access_token=/.test(location.href)))
   start().then(() => { if (/[?&]pwreset=1/.test(location.search)) pwSheet(); else if (me && !me.nick) ensureNick();
@@ -2175,6 +2178,301 @@ if (READY && (MOCK || Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.t
 .appdl-bar button{flex:none;width:32px;height:32px;border:0;background:none;color:#fff;font-size:20px;line-height:1;cursor:pointer;opacity:.8}
 a.cm-btn.appdl{text-decoration:none;background:#111;color:#fff;border:0}
 </style>
+<style id="sub-css">
+/* 2026-12-09 구독 (Drawllow 구독) */
+.sub-pn h3{font-size:20px}
+.sub-ul{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.5}
+.sub-ul li{display:flex;gap:8px;align-items:flex-start}
+.sub-ul li::before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:var(--ink);margin-top:8px}
+.sub-plans{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+.sub-plan{display:flex;align-items:center;gap:12px;width:100%;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:13px 14px;text-align:left;font:inherit;cursor:pointer}
+.sub-plan.on{border-color:var(--ink)}
+.sub-plan .r{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);box-sizing:border-box}
+.sub-plan.on .r{border:5px solid var(--ink)}
+.sub-plan .n{flex:1;min-width:0;font-size:15px;font-weight:600}
+.sub-plan .n small{display:block;font-size:12px;font-weight:400;color:var(--sub);margin-top:2px}
+.sub-plan .p{font-size:15px;font-weight:600;white-space:nowrap}
+.sub-fine{font-size:12px;line-height:1.6;color:var(--sub);margin:4px 0 12px}
+.sub-ok{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.5;margin:0 0 12px;cursor:pointer}
+.sub-ok input{margin:3px 0 0;flex:none;width:16px;height:16px}
+.sub-links{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;margin-top:4px}
+.sub-links a,.sub-links button{border:0;background:none;color:var(--sub);font-size:12px;text-decoration:underline;cursor:pointer;padding:4px 0;font-family:inherit}
+.sub-st{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:0 0 14px;font-size:14px;line-height:1.7}
+.sub-trial{display:flex;align-items:center;gap:10px;margin:0 0 -8px;padding:10px 14px;border-radius:14px;background:var(--surface);font-size:12.5px;line-height:1.45;color:var(--ink)}
+.sub-trial span{flex:1;min-width:0}
+.sub-trial button{flex:none;border:0;background:none;color:var(--ink);text-decoration:underline;font:inherit;font-size:12.5px;padding:4px 0;cursor:pointer}
+body.subbed .adbar{display:none!important}
+</style>
+<script id="sub-js">
+// 2026-12-09 작가 결정: 구독형 요금제 (subscription/why-and-scope.md)
+// · 쉬움(난이도 1·2) 그림은 모두 무료. 보통 이상(3·4·5)은 난이도마다 첫 그림(정렬 순서 맨 앞) 1개만 무료
+// · 구독하면 모든 그림 + 광고 없음. 월 19,000원 / 연 190,000원, 처음 7일 무료 후 자동결제
+// · 웹: 토스페이먼츠 카드 자동결제(빌링) → 수파베이스 Edge Function(toss-billing)이 결제·기록
+// · 아이폰 앱: 애플 인앱 구독(StoreKit) → 앱이 영수증(JWS)을 넘기면 apple-verify 가 확인·기록
+// · 같은 계정으로 로그인하면 어디서 산 구독이든 모두 적용 (subscriptions 표 한 줄)
+// · 광고(아래 띠, 광고 보고 열기)는 무료 사용자에게만
+(function(){
+  const CFG = {
+    on: true,                                  // false 면 예전처럼 모든 그림 열림 (긴급 스위치)
+    tossCk: '',                                // 토스페이먼츠 클라이언트 키 (test_ck_… 또는 live_ck_…). 비어 있으면 웹 결제 버튼은 '준비 중'
+    price: { month: 19000, year: 190000 },
+    trialDays: 7,
+    terms: 'https://jinyoup00.github.io/drawllow/terms.html', privacy: 'https://jinyoup00.github.io/drawllow/privacy.html',
+  };
+  const ko = () => lang === 'ko';
+  const T = (k, e) => ko() ? k : e;
+  const won = n => ko() ? n.toLocaleString('ko-KR') + '원' : '₩' + n.toLocaleString('en-US');
+  const fmtD = d => { d = new Date(d); return ko() ? `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일` : d.toLocaleDateString('en-US', {year: 'numeric', month: 'short', day: 'numeric'}); };
+  const CMX = () => window.CMX || {};
+  const IN_APP = !!window.DRAWLLOW_APP;
+  const GRACE = 3 * 864e5;
+  // 결제할 길이 열려 있을 때만 자물쇠를 검: 웹 = 토스 키가 들어감, 앱 = 인앱 구독을 아는 새 앱(메시지 통로 'sub')
+  // (그 전에는 예전처럼 모든 그림이 열려 있음 → 이 코드를 먼저 올려 둬도 안전)
+  const ready = () => CFG.on && (IN_APP ? hasNative() : (!!CFG.tossCk || !!CMX().MOCK));   // 카드 결제가 실패해도 3일은 그대로 열어 둠 (그동안 하루 한 번 다시 결제 시도)
+
+  // ── 무료 그림 규칙 ──
+  const ord = (a, b) => (a.order ?? a.no) - (b.order ?? b.no);
+  let freeSet = null;
+  function freeNos(){ if (freeSet) return freeSet; const first = {};
+    CAT.filter(c => (c.level || 0) > 2).sort(ord).forEach(c => { if (!(c.level in first)) first[c.level] = c.no; });
+    return (freeSet = new Set(Object.values(first))); }
+
+  // ── 구독 상태 ── (서버 subscriptions 표의 내 줄. 빠른 첫 화면을 위해 이 기기에도 적어 둠)
+  let S = null;
+  try { S = JSON.parse(localStorage.getItem('sub') || 'null'); } catch(e) {}
+  const active = (s = S) => !!s && ((['trialing', 'active'].includes(s.status) && Date.parse(s.period_end) > Date.now())
+    || (s.status === 'past_due' && Date.parse(s.period_end) + GRACE > Date.now()));
+  function setS(row){
+    const was = active(); S = row || null;
+    try { S ? localStorage.setItem('sub', JSON.stringify(S)) : localStorage.removeItem('sub'); } catch(e) {}
+    apply(); if (was !== active() && typeof view !== 'undefined' && view === 'home') home();
+  }
+  function apply(){ const on = ready() && active();
+    document.body.classList.toggle('subbed', on);
+    native({type: 'subState', active: on}); }
+
+  async function refresh(){
+    const c = CMX(); if (!c.READY) return;
+    if (c.MOCK) { try { setS(JSON.parse(localStorage.getItem('mock_sub') || 'null')); } catch(e) {} return; }
+    if (!c.me || !c.sb) { if (S) setS(null); return; }
+    try { const { data, error } = await c.sb.from('subscriptions').select('*').eq('user_id', c.me.id).maybeSingle();
+      if (!error) setS(data ? Object.assign(data, {uid: c.me.id}) : null); } catch(e) {}
+  }
+  async function ensureMe(){ const c = CMX(); if (!c.start) return null; try { return await c.start(); } catch(e) { return null; } }
+  async function fn(name, body){ const c = CMX();
+    if (c.MOCK) return mockFn(name, body);
+    const { data, error } = await c.sb.functions.invoke(name, { body });
+    if (error) { let m = ''; try { m = (await error.context.json()).error; } catch(e) {} throw new Error(m || error.message || 'fail'); }
+    return data; }
+
+  // ── 앱(아이폰)과 이야기하기 ──
+  // 웹 → 앱: window.webkit.messageHandlers.sub.postMessage({type, ...})
+  //   buy {plan, uid}      StoreKit 구매 (appAccountToken = uid)
+  //   restore {uid}        구매 복원
+  //   products             가격·무료 체험 가능 여부 묻기
+  //   manage               애플 구독 관리 화면 열기
+  //   rewarded {no}        광고 보고 그림 1개 열기
+  //   subState {active}    구독 중이면 앱의 아래 광고(AdMob 배너)를 숨김
+  // 앱 → 웹: window.SUBX.fromApp({type, ...})
+  //   products {items:[{plan, price, trial}]} · purchased {jws} · restored {jws:[...]} · cancelled · error {message} · rewarded {no, ok}
+  function native(m){ if (!IN_APP) return false;
+    try { const h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.sub; if (h) { h.postMessage(m); return true; } } catch(e) {}
+    return false; }
+  const hasNative = () => IN_APP && !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.sub);
+  let appPrices = null, waitApp = null;
+  function fromApp(m){ m = m || {};
+    if (m.type === 'products') { appPrices = {}; (m.items || []).forEach(i => appPrices[i.plan] = i); return; }
+    if (m.type === 'rewarded') { if (m.ok && m.no) { unlocked[m.no] = true; save(); openDrawing(m.no); } return; }
+    if (waitApp) { const w = waitApp; waitApp = null; w(m); } }
+
+  // ── 구독 안내 창 ──
+  let plan = 'year';
+  function wall(o){ o = o || {};
+    const c = CMX(); if (!c.sheet) return;
+    if (active()) return o.no ? openDrawing(o.no) : manage();
+    track('paywall_view', {drawing_no: o.no || 0, in_app: IN_APP ? 1 : 0});
+    if (IN_APP) native({type: 'products'});
+    const nLocked = CAT.filter(x => (x.level || 0) > 2).length;
+    const trial = !(S && S.trial_used);
+    const w = c.sheet('');
+    const paint = () => {
+      const pr = p => (IN_APP && appPrices && appPrices[p] && appPrices[p].price) || won(CFG.price[p]);
+      const first = new Date(Date.now() + CFG.trialDays * 864e5);
+      const per = plan === 'year' ? T('1년', 'year') : T('1개월', 'month');
+      w.firstChild.classList.add('sub-pn');
+      w.firstChild.innerHTML = `<h3>${T('모든 그림 열기', 'Unlock every drawing')}</h3>
+        <p class="s">${T('Drawllow 구독으로 보통·어려움 그림을 모두 따라 그려요.', 'Paint along with every Medium and Hard drawing.')}</p>
+        <ul class="sub-ul">
+          <li>${T(`보통·어려움 그림 전부 (지금 ${nLocked}개, 새 그림도 계속 추가)`, `All Medium and Hard drawings (${nLocked} now, more coming)`)}</li>
+          <li>${T('광고 없이 보기', 'No ads')}</li>
+          <li>${T('아이폰 앱과 웹에서 같은 계정으로', 'Same account on the iPhone app and the web')}</li>
+        </ul>
+        <div class="sub-plans" role="radiogroup">
+          <button type="button" class="sub-plan ${plan === 'year' ? 'on' : ''}" data-p="year" role="radio" aria-checked="${plan === 'year'}"><span class="r"></span><span class="n">${T('연간', 'Yearly')}<small>${T(`한 달에 ${won(Math.round(CFG.price.year / 12))}꼴`, `${won(Math.round(CFG.price.year / 12))} a month`)}</small></span><span class="p">${pr('year')}</span></button>
+          <button type="button" class="sub-plan ${plan === 'month' ? 'on' : ''}" data-p="month" role="radio" aria-checked="${plan === 'month'}"><span class="r"></span><span class="n">${T('월간', 'Monthly')}</span><span class="p">${pr('month')}</span></button>
+        </div>
+        <p class="sub-fine">${trial
+          ? T(`처음 ${CFG.trialDays}일은 무료예요. 체험이 끝나는 ${fmtD(first)}부터 ${per}마다 ${pr(plan)}이 자동 결제돼요. 체험 중에 해지하면 요금이 나가지 않아요.`, `Free for ${CFG.trialDays} days. From ${fmtD(first)} you’ll be charged ${pr(plan)} every ${per} until you cancel. Cancel during the trial and you won’t be charged.`)
+          : T(`지금 ${pr(plan)}이 결제되고, ${per}마다 자동 결제돼요.`, `You’ll be charged ${pr(plan)} now and every ${per} until you cancel.`)}
+          ${IN_APP ? T(' 결제와 해지는 App Store 계정으로 해요. 해지는 아이폰 설정 > Apple 계정 > 구독에서 언제든 할 수 있어요.', ' Payment is charged to your Apple Account. Cancel anytime in Settings > Apple Account > Subscriptions.')
+                   : T(' 해지는 메뉴의 구독 관리에서 언제든 할 수 있어요.', ' Cancel anytime from Subscription in the menu.')}</p>
+        ${IN_APP ? '' : `<label class="sub-ok"><input type="checkbox" id="subOk"><span>${T('위 결제 조건과 이용약관에 동의해요', 'I agree to the payment terms above and the Terms of Use')}</span></label>`}
+        <p class="cm-msg" id="subM"></p>
+        <button type="button" class="cm-btn pri" id="subGo">${trial ? T(`${CFG.trialDays}일 무료로 시작하기`, `Start ${CFG.trialDays}-day free trial`) : T('구독하기', 'Subscribe')}</button>
+        ${IN_APP && o.no && !unlocked[o.no] ? `<button type="button" class="cm-btn" id="subAd">${T('광고 보고 이 그림만 열기', 'Watch an ad to open this one')}</button>` : ''}
+        <div class="sub-links">${IN_APP ? `<button type="button" id="subRs">${T('구매 복원', 'Restore purchases')}</button>` : ''}
+          <a href="${CFG.terms}" target="_blank" rel="noopener">${T('이용약관', 'Terms of Use')}</a><a href="${CFG.privacy}" target="_blank" rel="noopener">${T('개인정보 처리방침', 'Privacy Policy')}</a></div>`;
+      const $ = id => w.querySelector('#' + id), msg = t => { $('subM').textContent = t || ''; };
+      w.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { plan = b.dataset.p; paint(); });
+      $('subGo').onclick = () => {
+        if (!IN_APP && !$('subOk').checked) return msg(T('결제 조건에 동의해 주세요.', 'Please agree to the payment terms.'));
+        track('subscribe_click', {plan, in_app: IN_APP ? 1 : 0, trial: trial ? 1 : 0});
+        const go = () => (IN_APP ? buyApp(w, o) : buyWeb(w, o));
+        const c = CMX(); if (c.me) return go();
+        w.remove(); c.needLogin(() => wall(o));   // 로그인 먼저 (구독은 계정에 붙음)
+      };
+      if ($('subAd')) $('subAd').onclick = () => { w.remove(); track('rewarded_click', {drawing_no: o.no}); if (!native({type: 'rewarded', no: o.no})) { unlocked[o.no] = true; save(); openDrawing(o.no); } };
+      if ($('subRs')) $('subRs').onclick = () => restoreApp(w);
+    };
+    paint();
+    if (IN_APP) setTimeout(() => { if (w.isConnected && appPrices) paint(); }, 700);
+  }
+
+  // 웹: 토스페이먼츠 카드 등록 창 → 돌아오면(?billing=ok) toss-billing 함수가 빌링키 발급 + 체험 시작(또는 첫 결제)
+  function loadToss(){ return window.TossPayments ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://js.tosspayments.com/v2/standard'; s.onload = ok; s.onerror = () => no(new Error('net')); document.head.appendChild(s); }); }
+  async function buyWeb(w){
+    const c = CMX(), b = w.querySelector('#subGo'), msg = t => { const m = w.querySelector('#subM'); if (m) m.textContent = t; };
+    if (c.MOCK) { const row = await fn('toss-billing', {plan, authKey: 'mock', customerKey: c.me.id}); setS(Object.assign(row, {uid: c.me.id})); w.remove(); done(); return; }
+    if (!CFG.tossCk) return msg(T('카드 결제는 곧 열려요.', 'Card payment is coming soon.'));
+    c.busy(b, true);
+    try { await loadToss();
+      const back = location.origin + location.pathname;
+      try { sessionStorage.setItem('sub_plan', plan); } catch(e) {}
+      await window.TossPayments(CFG.tossCk).payment({ customerKey: c.me.id }).requestBillingAuth({
+        method: 'CARD', successUrl: `${back}?billing=ok&plan=${plan}`, failUrl: `${back}?billing=fail`,
+        customerEmail: c.me.email || undefined, customerName: c.me.nick || undefined });
+    } catch (e) { c.busy(b, false); if (e && e.code === 'USER_CANCEL') return; msg(c.errText(e)); }
+  }
+  async function afterToss(){
+    const q = new URLSearchParams(location.search), st = q.get('billing'); if (!st) return;
+    history.replaceState(null, '', location.pathname);
+    const c = CMX();
+    if (st === 'fail') { track('subscribe_fail', {where: 'toss_auth', code: q.get('code') || ''}); if (q.get('code') !== 'PAY_PROCESS_CANCELED') c.sheet(`<h3>${T('카드 등록이 안 됐어요', 'Card wasn’t added')}</h3><p class="s">${c.esc(q.get('message') || '')}</p><button type="button" class="cm-btn pri" id="subX">${T('닫기', 'Close')}</button>`).querySelector('#subX').onclick = e => e.target.closest('.cm-sh').remove(); return; }
+    const w = c.sheet(`<h3>${T('구독을 시작하는 중…', 'Starting your subscription…')}</h3><p class="cm-msg ok" id="subM"></p>`);
+    try { await ensureMe(); const c2 = CMX(); if (!c2.me) throw new Error(T('로그인이 풀렸어요. 다시 로그인한 뒤 해 주세요.', 'You were logged out. Please log in and try again.'));
+      const row = await fn('toss-billing', { authKey: q.get('authKey'), customerKey: q.get('customerKey'), plan: q.get('plan') === 'month' ? 'month' : 'year' });
+      setS(Object.assign(row, {uid: c2.me.id})); w.remove(); done();
+    } catch (e) { track('subscribe_fail', {where: 'toss_issue'}); w.firstChild.innerHTML = `<h3>${T('구독을 시작하지 못했어요', 'Couldn’t start the subscription')}</h3><p class="s">${c.esc(e.message || '')}</p><p class="s">${T('요금은 나가지 않았어요. 잠시 뒤 다시 해 주세요.', 'You haven’t been charged. Please try again later.')}</p><button type="button" class="cm-btn pri" id="subX">${T('닫기', 'Close')}</button>`; w.querySelector('#subX').onclick = () => w.remove(); }
+  }
+
+  // 앱: StoreKit 구매 → 앱이 JWS 를 돌려주면 apple-verify 로 확인·기록
+  function askApp(m, ms){ return new Promise(ok => { waitApp = ok; if (!native(m)) { waitApp = null; ok({type: 'error', message: 'no_bridge'}); } setTimeout(() => { if (waitApp === ok) { waitApp = null; ok({type: 'timeout'}); } }, ms || 180000); }); }
+  async function buyApp(w){
+    const c = CMX(), b = w.querySelector('#subGo'), msg = t => { const m = w.querySelector('#subM'); if (m) m.textContent = t; };
+    if (!hasNative()) return msg(T('앱을 최신 버전으로 업데이트하면 구독할 수 있어요.', 'Update the app to subscribe.'));
+    c.busy(b, true);
+    const r = await askApp({type: 'buy', plan, uid: c.me.id});
+    if (r.type === 'purchased' && r.jws) {
+      try { const row = await fn('apple-verify', {jws: r.jws}); setS(Object.assign(row, {uid: c.me.id})); w.remove(); done(); return; }
+      catch (e) { msg(T('결제는 됐는데 확인이 늦어지고 있어요. 잠시 뒤 ‘구매 복원’을 눌러 주세요.', 'Purchase went through but confirming is slow. Tap Restore purchases in a moment.')); }
+    } else if (r.type !== 'cancelled') msg(T('결제를 마치지 못했어요. 다시 해 주세요.', 'The purchase didn’t finish. Please try again.'));
+    c.busy(b, false);
+  }
+  async function restoreApp(w){
+    const c = CMX(), msg = t => { const m = w.querySelector('#subM'); if (m) m.textContent = t; };
+    if (!c.me) { w.remove(); return c.needLogin(() => wall()); }
+    const r = await askApp({type: 'restore', uid: c.me.id}, 60000);
+    const list = (r.type === 'restored' && r.jws) || [];
+    for (const j of list) { try { const row = await fn('apple-verify', {jws: j}); setS(Object.assign(row, {uid: c.me.id})); } catch (e) {} }
+    if (active()) { w.remove(); done(true); } else msg(T('복원할 구독이 없어요.', 'No subscription to restore.'));
+  }
+
+  function done(restored){ const c = CMX(); track(restored ? 'subscribe_restore' : 'subscribe_start', {plan: S && S.plan, source: S && S.source, trial: S && S.status === 'trialing' ? 1 : 0});
+    const tr_ = S && S.status === 'trialing';
+    const w = c.sheet(`<h3>${restored ? T('구독을 되살렸어요', 'Subscription restored') : tr_ ? T('무료 체험이 시작됐어요', 'Your free trial has started') : T('구독이 시작됐어요', 'You’re subscribed')}</h3>
+      <p class="s">${tr_ ? T(`${fmtD(S.period_end)}까지 무료예요. 이제 모든 그림을 광고 없이 볼 수 있어요.`, `Free until ${fmtD(S.period_end)}. Every drawing is now open, with no ads.`) : T('이제 모든 그림을 광고 없이 볼 수 있어요.', 'Every drawing is now open, with no ads.')}</p>
+      <button type="button" class="cm-btn pri" id="subX">${T('그림 보러 가기', 'Go to drawings')}</button>`);
+    w.querySelector('#subX').onclick = () => { w.remove(); home(); }; }
+
+  // ── 구독 관리 (메뉴) ──
+  async function manage(){
+    const c = CMX(); if (!c.me) return c.needLogin(() => { refresh().then(() => active() ? manage() : wall()); });
+    await refresh(); if (!active()) return wall();
+    const pr = won(CFG.price[S.plan] || 0), apple = S.source === 'apple';
+    const line = S.status === 'trialing'
+      ? (S.cancel_at_period_end ? T(`무료 체험 중이고 해지를 예약했어요. ${fmtD(S.period_end)}까지 쓸 수 있고, 요금은 나가지 않아요.`, `Free trial, cancelled. You can use it until ${fmtD(S.period_end)} and won’t be charged.`)
+                                : T(`무료 체험 중 · ${fmtD(S.period_end)}에 ${pr} 결제 예정`, `Free trial · ${pr} will be charged on ${fmtD(S.period_end)}`))
+      : S.status === 'past_due' ? T('카드 결제가 안 됐어요. 카드를 확인해 주세요. 며칠 안에 다시 시도해요.', 'Your card payment failed. We’ll retry in a few days.')
+      : (S.cancel_at_period_end ? T(`해지 예약됨 · ${fmtD(S.period_end)}까지 이용`, `Cancelled · access until ${fmtD(S.period_end)}`)
+                                : T(`구독 중 · 다음 결제 ${fmtD(S.period_end)} (${pr})`, `Subscribed · next payment ${fmtD(S.period_end)} (${pr})`));
+    const w = c.sheet(`<h3>${T('Drawllow 구독', 'Drawllow subscription')}</h3>
+      <div class="sub-st">${T(S.plan === 'year' ? '연간' : '월간', S.plan === 'year' ? 'Yearly' : 'Monthly')} · ${apple ? 'App Store' : T('카드', 'Card')}<br>${line}</div>
+      <p class="cm-msg" id="subM"></p>
+      ${apple ? `<p class="s">${T('App Store에서 산 구독은 아이폰 설정 > Apple 계정 > 구독에서 바꾸거나 해지해요.', 'Manage or cancel App Store subscriptions in Settings > Apple Account > Subscriptions.')}</p>${IN_APP ? `<button type="button" class="cm-btn" id="subMg">${T('App Store 구독 관리 열기', 'Open App Store subscriptions')}</button>` : ''}`
+        : S.cancel_at_period_end ? `<button type="button" class="cm-btn pri" id="subUn">${T('해지 취소하고 계속 쓰기', 'Keep my subscription')}</button>`
+        : `<button type="button" class="cm-btn red" id="subCx">${S.status === 'trialing' ? T('무료 체험 해지하기', 'Cancel free trial') : T('구독 해지하기', 'Cancel subscription')}</button>`}
+      <button type="button" class="cm-btn" id="subX">${T('닫기', 'Close')}</button>`);
+    const $ = id => w.querySelector('#' + id);
+    $('subX').onclick = () => w.remove();
+    if ($('subMg')) $('subMg').onclick = () => native({type: 'manage'});
+    const setCancel = async (v, b) => { c.busy(b, true); try { const row = await fn('sub-cancel', {cancel: v}); setS(Object.assign(row, {uid: c.me.id})); track(v ? 'subscribe_cancel' : 'subscribe_uncancel', {status: S.status}); w.remove(); manage(); } catch (e) { $('subM').textContent = c.errText(e); c.busy(b, false); } };
+    if ($('subUn')) $('subUn').onclick = e => setCancel(false, e.currentTarget);
+    if ($('subCx')) $('subCx').onclick = () => { w.remove();
+      const q = c.sheet(`<h3>${T('해지할까요?', 'Cancel your subscription?')}</h3><p class="s">${S.status === 'trialing' ? T(`${fmtD(S.period_end)}까지는 그대로 쓸 수 있고, 요금은 나가지 않아요.`, `You can keep using it until ${fmtD(S.period_end)} and won’t be charged.`) : T(`${fmtD(S.period_end)}까지는 그대로 쓸 수 있고, 그 뒤로는 결제되지 않아요.`, `You can keep using it until ${fmtD(S.period_end)}. You won’t be charged again.`)}</p><p class="cm-msg" id="subM"></p>
+        <button type="button" class="cm-btn red" id="subY">${T('해지하기', 'Cancel')}</button><button type="button" class="cm-btn" id="subN">${T('계속 쓰기', 'Keep it')}</button>`);
+      q.querySelector('#subN').onclick = () => { q.remove(); manage(); };
+      q.querySelector('#subY').onclick = async e => { const b = e.currentTarget; c.busy(b, true); try { const row = await fn('sub-cancel', {cancel: true}); setS(Object.assign(row, {uid: c.me.id})); track('subscribe_cancel', {status: S.status}); q.remove(); manage(); } catch (er) { q.querySelector('#subM').textContent = c.errText(er); c.busy(b, false); } }; };
+  }
+
+  // ── 시험(mock) 모드: localhost?mock=1 에서 서버 없이 흐름 보기 ──
+  function mockFn(name, body){ const now = Date.now(); let s = null; try { s = JSON.parse(localStorage.getItem('mock_sub') || 'null'); } catch(e) {}
+    if (name === 'toss-billing' || name === 'apple-verify') { const tr_ = !(s && s.trial_used);
+      s = { source: name === 'toss-billing' ? 'toss' : 'apple', plan: body.plan || 'year', status: tr_ ? 'trialing' : 'active', trial_used: true, cancel_at_period_end: false,
+            period_end: new Date(now + (tr_ ? 7 * 864e5 : (body.plan === 'month' ? 30 : 365) * 864e5)).toISOString() }; }
+    if (name === 'sub-cancel' && s) s.cancel_at_period_end = !!body.cancel;
+    localStorage.setItem('mock_sub', JSON.stringify(s)); return Promise.resolve(s); }
+
+  // ── 화면에 붙이기 ──
+  // 메뉴에 '구독' 줄 (계정 위)
+  const _om = openMenu; openMenu = function(){ const r = _om.apply(this, arguments);
+    try { const d = document.getElementById('drw'); if (d && ready() && !d.querySelector('#m_sub')) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'mi'; b.id = 'm_sub';
+      b.innerHTML = `<span class="mic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><span class="mt"><b>${T('Drawllow 구독', 'Drawllow subscription')}</b><small>${active() ? (S.status === 'trialing' ? T(`무료 체험 · ${fmtD(S.period_end)}까지`, `Free trial · until ${fmtD(S.period_end)}`) : T('구독 중', 'Subscribed')) : T('모든 그림 열기 · 광고 없음', 'All drawings · No ads')}</small></span>`;
+      const acc = d.querySelector('#m_acc'), nav = d.querySelector('.drp'); acc ? nav.insertBefore(b, acc) : nav.insertBefore(b, d.querySelector('.drf'));
+      b.onclick = () => { d.remove(); active() ? manage() : wall(); }; } } catch(e) { console.error(e); }
+    return r; };
+  // 무료 체험 중이면 홈 위에 결제 예정일 알림 (체험 → 유료 전환을 미리 알려 줌)
+  const _h = home; home = function(){ const r = _h.apply(this, arguments);
+    try { if (ready() && S && S.source === 'toss' && S.status === 'trialing' && !S.cancel_at_period_end && active()) {
+      const hm = document.querySelector('#screen .home'), bar = hm && hm.querySelector('.homebar');
+      if (bar && !hm.querySelector('.sub-trial')) { const days = Math.max(0, Math.ceil((Date.parse(S.period_end) - Date.now()) / 864e5));
+        const t = document.createElement('div'); t.className = 'sub-trial';
+        t.innerHTML = `<span>${T(`무료 체험 ${days}일 남음 · ${fmtD(S.period_end)}에 ${won(CFG.price[S.plan])} 결제 예정`, `Free trial: ${days} day${days === 1 ? '' : 's'} left · ${won(CFG.price[S.plan])} on ${fmtD(S.period_end)}`)}</span><button type="button">${T('관리', 'Manage')}</button>`;
+        t.querySelector('button').onclick = manage; bar.insertAdjacentElement('afterend', t); } } } catch(e) { console.error(e); }
+    return r; };
+
+  window.SUBX = {
+    isOpen: c => !ready() || (c.level || 0) <= 2 || freeNos().has(c.no) || active() || (IN_APP && !!unlocked[c.no]),
+    wall, manage, refresh, fromApp, get state(){ return S; }, get active(){ return ready() && active(); },
+  };
+
+  try { if (ready() && typeof view !== 'undefined' && view === 'home') home(); } catch(e) {}   // 첫 화면은 이 블록보다 먼저 그려져서, 자물쇠를 붙이려고 한 번 더 그림
+  // 시작: 예전에 로그인한 적이 있으면 서버의 구독 상태를 받아 옴. 로그인·로그아웃할 때마다 다시
+  apply();
+  (async () => {
+    const c = CMX(); if (!c.READY) return;
+    const hadLogin = c.MOCK || Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k));
+    if (!hadLogin) { if (S) setS(null); return; }
+    await ensureMe(); await refresh();
+    const sb = CMX().sb; if (sb) sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT' || ev === 'USER_DELETED') setTimeout(refresh, 300); });
+    afterToss();
+  })().catch(() => {});
+  // 로그인한 적 없이 막 로그인한 경우(처음 로그인)도 따라가기
+  let seenUid = null;
+  setInterval(() => { const c = CMX(), uid = c.me ? c.me.id : null; if (uid === seenUid) return; seenUid = uid;
+    if (uid) refresh(); else if (c.READY && !c.MOCK && c.sb && S) setS(null); }, 4000);
+})();
+</script>
 <script id="appdl-js">
 // 2026-12-09 작가 요청: 아이폰 웹 방문자를 앱 다운로드로 안내
 // · 아이폰(iPhone/iPod) 웹에서만 보임 — 안드로이드·컴퓨터·앱 안(window.DRAWLLOW_APP)에서는 안 보임
